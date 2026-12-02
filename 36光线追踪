@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+long long gcd(long long a,long long b){
+    return b?gcd(b,a%b):a;
+}
+
+int main(){
+    long long N,X;
+    scanf("%lld %lld",&N,&X);
+    long long g=gcd(N,X);
+    printf("%lld\n",3*(N-g));
+    return 0;
+}
