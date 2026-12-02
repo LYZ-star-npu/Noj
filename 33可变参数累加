@@ -1,0 +1,25 @@
+#include <stdarg.h>
+#include <stdio.h>
+
+int sum(int first,...){
+    va_list args;
+    va_start (args,first);
+    int total=first;
+    while(1){
+        int num=va_arg(args,int);
+        if(num<=0){
+            break;
+        }
+        total+=num;
+    }
+    va_end(args);
+    return total;
+}
+
+int main(){
+    int a,b,c,d,e,f;
+    scanf("%d %d %d %d %d %d",&a,&b,&c,&d,&e,&f);
+    int ans=sum(a,b,0)-sum(c,d,e,f,0);
+    printf("%d",ans);
+    return 0;
+}
