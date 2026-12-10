@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+static inline int IsKeith(int N){
+    int s[10]={0};
+    int t=N;
+    int count=0;
+    for(int i=1;t>0;i++){
+        s[i]=t%10;
+        t=t/10;
+        count++;
+    }
+    while(1){
+    int sum=0;
+    for(int j=1;j<=count;j++){
+        sum+=s[j];
+    }
+    if(sum==N){
+        return 1;
+    }
+    if(sum<N){
+        for(int k=count;k>0;k--){
+            s[k]=s[k-1];
+        }
+        s[1]=sum;
+    }
+    if(sum>N){
+        return 0;
+    }
+    }
+}
+
+int main(){
+    int N;
+    scanf("%d",&N);
+    if(IsKeith(N)){
+        printf("Yes");
+    }else{
+        printf("No");
+    }
+    return 0;
+}
