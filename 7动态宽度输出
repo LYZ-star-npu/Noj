@@ -1,0 +1,10 @@
+#include <stdio.h>
+
+int main()
+{
+    long long m;
+    int n;
+    scanf("%lld%d",&m,&n);
+    printf("%0*lld",n,m);
+    return 0;
+}
