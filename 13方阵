@@ -1,0 +1,15 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(){
+    long long n;
+    scanf("%lld",&n);
+    for(long long i=1;i<=n;i++){
+    for(long long j=1;j<=n;j++){
+        long long a=abs(i-j);
+        printf("%lld ",a);
+    }
+    printf("\n");
+}
+return 0;
+}
