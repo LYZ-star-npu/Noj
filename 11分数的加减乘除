@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+// 求最大公约数 (Greatest Common Divisor)
+int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}
+
+// 化简分数并输出
+void print_fraction(int num, int den) {
+    if (num == 0) {
+        printf("0/1\n");
+        return;
+    }
+    if (den < 0) { // 保证分母为正
+        num = -num;
+        den = -den;
+    }
+    int g = gcd(abs(num), abs(den));
+    printf("%d/%d\n", num / g, den / g);
+}
+
+int main() {
+    int a, b, c, d;
+    
+    // 读取两个分数，格式为 a/b 和 c/d
+    // 使用 scanf 匹配格式串
+    if (scanf("%d/%d", &a, &b) != 2) return 0;
+    if (scanf("%d/%d", &c, &d) != 2) return 0;
+
+    // 加法: a/b + c/d = (a*d + b*c) / (b*d)
+    printf("(%d/%d)+(%d/%d)=", a, b, c, d);
+    print_fraction(a * d + b * c, b * d);
+
+    // 减法: a/b - c/d = (a*d - b*c) / (b*d)
+    printf("(%d/%d)-(%d/%d)=", a, b, c, d);
+    print_fraction(a * d - b * c, b * d);
+
+    // 乘法: a/b * c/d = (a*c) / (b*d)
+    printf("(%d/%d)*(%d/%d)=", a, b, c, d);
+    print_fraction(a * c, b * d);
+
+    // 除法: a/b ÷ c/d = (a*d) / (b*c)
+    printf("(%d/%d)/(%d/%d)=", a, b, c, d);
+    print_fraction(a * d, b * c);
+
+    return 0;
+}
