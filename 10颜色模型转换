@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <math.h>
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
+int main() {
+    double R,G,B;
+    scanf("%lf %lf %lf",&R,&G,&B);
+    double V, max, min, S, H;
+    max = MAX(R, MAX(G, B));
+    min = MIN(R, MIN(G, B));
+    S=(max-min)/max;
+    V = max;
+    if(V==0){
+        S=0;
+    }
+    if(max==R){
+        H=60*(0+(G-B)/(max-min));
+    }else if(max==G){
+        H=60*(2+(B-R)/(max-min));
+    }else if(max==B){
+        H=60*(4+(R-G)/(max-min));
+    }
+    if(H<0){
+        H=H+360;
+    }
+    S*=100;
+    V=V*100/255;
+    printf("%.4lf,%.4lf%%,%.4lf%%\n",H,S,V);
+    return 0;
+}
