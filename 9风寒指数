@@ -1,0 +1,12 @@
+#include <stdio.h>
+#include <math.h>
+
+int main()
+{
+    double v,tem;
+    scanf("%lf %lf",&v,&tem);
+    double v_pow=pow(v,0.16);
+    double windchill=13.12+0.6215*tem-11.37*v_pow+0.3965*tem*v_pow;
+    printf("%.0f\n",round(windchill));
+    return 0;
+}
