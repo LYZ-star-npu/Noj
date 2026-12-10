@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <limits.h> // 提供各种数据类型的极值宏
+
+int main() {
+    int d;
+    // 读取输入
+    if (scanf("%d", &d) != 1) {
+        return 0;
+    }
+
+    switch (d) {
+        case 1: // char
+            // CHAR_MIN, CHAR_MAX
+            printf("%zu,%d,%d\n", sizeof(char), CHAR_MIN, CHAR_MAX);
+            break;
+        case 2: // unsigned char
+            printf("%zu,0,%u\n", sizeof(unsigned char), UCHAR_MAX);
+            break;
+        case 3: // short
+            printf("%zu,%d,%d\n", sizeof(short), SHRT_MIN, SHRT_MAX);
+            break;
+        case 4: // unsigned short
+            printf("%zu,0,%u\n", sizeof(unsigned short), USHRT_MAX);
+            break;
+        case 5: // int
+            printf("%zu,%d,%d\n", sizeof(int), INT_MIN, INT_MAX);
+            break;
+        case 6: // unsigned int
+            printf("%zu,0,%u\n", sizeof(unsigned int), UINT_MAX);
+            break;
+        case 7: // long
+            printf("%zu,%ld,%ld\n", sizeof(long), LONG_MIN, LONG_MAX);
+            break;
+        case 8: // unsigned long
+            printf("%zu,0,%lu\n", sizeof(unsigned long), ULONG_MAX);
+            break;
+        case 9: // long long
+            printf("%zu,%lld,%lld\n", sizeof(long long), LLONG_MIN, LLONG_MAX);
+            break;
+        case 10: // unsigned long long
+            printf("%zu,0,%llu\n", sizeof(unsigned long long), ULLONG_MAX);
+            break;
+        default:
+            break;
+    }
+
+    return 0;
+}
