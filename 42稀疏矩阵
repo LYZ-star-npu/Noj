@@ -1,0 +1,20 @@
+#include <stdio.h>
+#define MAX(a,b) (a>b?a:b)
+int main(){
+    int n,m;
+    scanf("%d %d",&n,&m);
+    int count;
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            int num;
+            scanf("%d",&num);
+            if(num!=0)count++;
+        }
+    }
+    if((double)count/(n*m)<=0.05||count<=MAX(n,m)){
+        printf("Yes");
+    }else{
+        printf("No");
+    }
+    return 0;
+}
