@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int main(){
+    int a1,a2,a3,a4,a5,a6;
+    while(scanf("%d %d %d %d %d %d",&a1,&a2,&a3,&a4,&a5,&a6)!=EOF){
+        if(a1==0&&a2==0&&a3==0&&a4==0&&a5==0&&a6==0){
+            break;
+        }
+        int total=0;
+        total=a6+a5+a4;
+        int Va2=0,Va1=0;
+        Va2+=a4*5;
+        switch(a3%4){
+            case 0:
+            total+=a3/4;break;
+            case 1:
+            total+=a3/4+1;
+            Va2+=5;break;
+            case 2:
+            total+=a3/4+1;
+            Va2+=3;break;
+            case 3:
+            total+=a3/4+1;
+            Va2+=1;break;
+        }
+        if(a2>Va2){
+            total+=(a2-Va2+8)/9;
+        }
+        Va1=total*36-a6*36-a5*25-a4*16-a3*9-a2*4;
+        if(a1>Va1){
+            total+=(a1-Va1+35)/36;
+        }
+        printf("%d\n",total);
+}
+return 0;
+}
