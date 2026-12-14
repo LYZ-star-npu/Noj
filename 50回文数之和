@@ -1,0 +1,37 @@
+#include <stdio.h>
+int judge(int num,int k){
+    int decimal[15];
+    int k_system[70];
+    int count_d=-1,count_k=-1;
+    int temp=num;
+    for(int i=0;num>0;i++){
+        decimal[i]=num%10;
+        num/=10;
+        count_d++;
+    }
+    for(int j=0;j<=count_d/2;j++){
+        if(decimal[j]==decimal[count_d-j])continue;
+       return 0;
+    }
+    for(int l=0;temp>0;l++){
+        k_system[l]=temp%k;
+        temp/=k;
+        count_k++;
+    }
+    for(int m=0;m<=count_k/2;m++){
+        if(k_system[m]==k_system[count_k-m])continue;
+        return 0;
+    }
+    return 1;
+}
+
+int main(){
+    int n,k;
+    scanf("%d %d",&n,&k);
+    int sum=0;
+    for(int t=1;t<=n;t++){
+        if(judge(t,k))sum+=t;
+    }
+    printf("%d",sum);
+    return 0;
+    }
