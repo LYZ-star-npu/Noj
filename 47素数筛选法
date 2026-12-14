@@ -24,3 +24,30 @@ int main(){
     printf("%ld",count);
     return 0;
 }
+
+
+/*欧拉筛
+#include <stdio.h>
+#define N 10000000
+
+char vis[N+1];
+int pr[N+1];
+int count=0;
+void Euler_sieve(int n){
+    int i,j;
+    for(int i=2;i<=n;i++){
+        if(!vis[i])pr[count++]=i;
+        for(j=0;j<count&&i*pr[j]<=n;j++){
+            vis[i*pr[j]]=1;
+            if(i%pr[j]==0)break;
+        }
+    }
+}
+int main(){
+    long n;
+    scanf("%ld",&n);
+    Euler_sieve(n);
+    printf("%d",count);
+    return 0;
+}
+*/
