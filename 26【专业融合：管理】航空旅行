@@ -1,0 +1,19 @@
+#include <stdio.h>
+#define Min(a,b) ((a)<(b)?(a):(b))
+
+int main(){
+    int T;
+    scanf("%d",&T);
+    for(int i=0;i<T;i++){
+        long long A,B,C,D,E;
+        scanf("%ld %ld %ld %ld %ld",&A,&B,&C,&D,&E);
+        long long min=Min(Min(A,B),C);
+        long long MIN=Min(D,E);
+        if(MIN>=min&&(D+E-MIN)>=(A+B+C-min)){
+            printf("YES\n");
+        }else{
+            printf("NO\n");
+        }
+    }
+    return 0;
+}
