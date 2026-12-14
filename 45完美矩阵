@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <math.h>
+
+int a[305][305];
+
+int main(void)
+{
+    int n, m;
+    int i, j, k, x, y;
+    int sum = 0;
+    int min;
+
+    scanf("%d%d", &n, &m);
+    for (i = 0; i < n; i++)
+    {
+        for (j = 0; j < m; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    min = (n < m) ? n : m;
+
+    // k：正方形边长，从 2 开始
+    for (k = 2; k <= min; k++)
+    {
+        for (i = 0; i + k <= n; i++)
+        {
+            for (j = 0; j + k <= m; j++)
+            {
+                int flag = 0;
+                int ones = 0;
+
+                for (x = i; x < i + k; x++)
+                {
+                    for (y = j; y < j + k; y++)
+                    {
+                        if (x == i || x == i + k - 1 ||
+                            y == j || y == j + k - 1)
+                        {
+                            // 四条边必须全是 1
+                            if (a[x][y] != 1)
+                            {
+                                flag = 1;
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            if (a[x][y] == 1)
+                                ones++;
+                        }
+                    }
+                    if (flag)
+                        break;
+                }
+
+                if (!flag)
+                {
+                    int innerTotal = (k - 2) * (k - 2);
+                    int zeros = innerTotal - ones;
+
+                    if (fabs((double)zeros - ones) <= 1)
+                    {
+                        sum++;
+                    }
+                }
+            }
+        }
+    }
+
+    printf("%d\n", sum);
+    return 0;
+}
