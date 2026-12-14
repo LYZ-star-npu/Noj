@@ -29,7 +29,7 @@ int main(){
     int n,k;
     scanf("%d %d",&n,&k);
     int sum=0;
-    for(int t=1;t<=n;t++){
+    for(int t=1;t</*=*/n;t++){
         if(judge(t,k))sum+=t;
     }
     printf("%d",sum);
