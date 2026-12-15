@@ -1,0 +1,166 @@
+#include <stdio.h>
+#include <string.h>
+
+int solve1(char str[]) {
+    if (strcmp(str, "zero") == 0) return 0;
+    if (strcmp(str, "one") == 0) return 1;
+    if (strcmp(str, "two") == 0) return 2;
+    if (strcmp(str, "three") == 0) return 3;
+    if (strcmp(str, "four") == 0) return 4;
+    if (strcmp(str, "five") == 0) return 5;
+    if (strcmp(str, "six") == 0) return 6;
+    if (strcmp(str, "seven") == 0) return 7;
+    if (strcmp(str, "eight") == 0) return 8;
+    if (strcmp(str, "nine") == 0) return 9;
+    if (strcmp(str, "ten") == 0) return 10;
+    if (strcmp(str, "eleven") == 0) return 11;
+    if (strcmp(str, "twelve") == 0) return 12;
+    if (strcmp(str, "thirteen") == 0) return 13;
+    if (strcmp(str, "fourteen") == 0) return 14;
+    if (strcmp(str, "fifteen") == 0) return 15;
+    if (strcmp(str, "sixteen") == 0) return 16;
+    if (strcmp(str, "seventeen") == 0) return 17;
+    if (strcmp(str, "eighteen") == 0) return 18;
+    if (strcmp(str, "nineteen") == 0) return 19;
+    if (strcmp(str, "twenty") == 0) return 20;
+    if (strcmp(str, "thirty") == 0) return 30;
+    if (strcmp(str, "forty") == 0) return 40;
+    if (strcmp(str, "fifty") == 0) return 50;
+    if (strcmp(str, "sixty") == 0) return 60;
+    if (strcmp(str, "seventy") == 0) return 70;
+    if (strcmp(str, "eighty") == 0) return 80;
+    if (strcmp(str, "ninety") == 0) return 90;
+    return 999999;
+}
+
+int solve2(char str[]) {
+    char A[15], B[15];
+    for (int i = 0;; i++) {
+        if (str[i] == '-') {
+            strncpy(A, str, i);
+            A[i] = '\0';
+            int j;
+            for (j = 0; str[i + 1 + j]; j++) {
+                B[j] = str[i + 1 + j];
+            }
+            B[j] = '\0';
+            return solve1(A) + solve1(B);
+        }
+        if (!str[i]) {
+            return solve1(str);
+        }
+    }
+}
+
+void solve3(int x) {
+    if (x <= 20 || x % 10 == 0) {
+        switch (x) {
+            case 0: printf("zero"); break;
+            case 1: printf("one"); break;
+            case 2: printf("two"); break;
+            case 3: printf("three"); break;
+            case 4: printf("four"); break;
+            case 5: printf("five"); break;
+            case 6: printf("six"); break;
+            case 7: printf("seven"); break;
+            case 8: printf("eight"); break;
+            case 9: printf("nine"); break;
+            case 10: printf("ten"); break;
+            case 11: printf("eleven"); break;
+            case 12: printf("twelve"); break;
+            case 13: printf("thirteen"); break;
+            case 14: printf("fourteen"); break;
+            case 15: printf("fifteen"); break;
+            case 16: printf("sixteen"); break;
+            case 17: printf("seventeen"); break;
+            case 18: printf("eighteen"); break;
+            case 19: printf("nineteen"); break;
+            case 20: printf("twenty"); break;
+            case 30: printf("thirty"); break;
+            case 40: printf("forty"); break;
+            case 50: printf("fifty"); break;
+            case 60: printf("sixty"); break;
+            case 70: printf("seventy"); break;
+            case 80: printf("eighty"); break;
+            case 90: printf("ninety"); break;
+        }
+    } else {
+        int t = x / 10 * 10;
+        solve3(t);
+        printf("-");
+        solve3(x % 10);
+    }
+}
+
+int main() {
+    char str1[30], str2[30];
+    scanf("%s %s", str1, str2);
+    int a = solve2(str1);
+    int b = solve2(str2);
+    int sum = a + b;
+    solve3(sum);
+    return 0;
+}
+
+
+
+/*#include <stdio.h>
+#include <string.h>
+
+// 0~19 的基础词表
+const char *ones[] = {
+    "zero", "one", "two", "three", "four", "five",
+    "six", "seven", "eight", "nine", "ten",
+    "eleven", "twelve", "thirteen", "fourteen", "fifteen",
+    "sixteen", "seventeen", "eighteen", "nineteen"
+};
+
+// 整十词表，索引 2~9 分别对应 twenty ~ ninety
+const char *tens[] = {
+    "", "", "twenty", "thirty", "forty", "fifty",
+    "sixty", "seventy", "eighty", "ninety"
+};
+
+// 单个单词转数字（不含连字符）
+int wordToNum(char *word) {
+    for (int i = 0; i < 20; i++) {
+        if (strcmp(word, ones[i]) == 0) return i;
+    }
+    for (int i = 2; i < 10; i++) {
+        if (strcmp(word, tens[i]) == 0) return i * 10;
+    }
+    return -1; // 理论上不会走到这里
+}
+
+// 解析可能带连字符的英文数字（0~99）
+int parseNumber(char *str) {
+    char *p = strchr(str, '-');
+    if (p == NULL) {
+        return wordToNum(str);
+    }
+    *p = '\0';                  // 原地截断：前半部分为十位
+    int ten = wordToNum(str);
+    int one = wordToNum(p + 1); // 后半部分为个位
+    return ten + one;
+}
+
+int main() {
+    char a[30], b[30];
+    // 读取两个空格分隔的英文数字
+    scanf("%s %s", a, b);
+
+    int sum = parseNumber(a) + parseNumber(b);
+
+    // 输出结果
+    if (sum < 20) {
+        printf("%s", ones[sum]);
+    } else if (sum % 10 == 0) {
+        printf("%s", tens[sum / 10]);
+    } else {
+        printf("%s-%s", tens[sum / 10], ones[sum % 10]);
+    }
+    printf("\n");
+
+    return 0;
+}
+*/
