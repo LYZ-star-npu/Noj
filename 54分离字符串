@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <string.h>
+
+int str_split(char sarr[][100],char str[],char sep[]){
+    int s=0,r=0;
+    int i=0;
+    int len_sep = strlen(sep);
+    while(str[i]){
+        int k=0;
+        while(str[i+k]==sep[k]&&sep[k]){
+            k++;
+        }
+        if(k == len_sep){
+            sarr[s][r] = '\0';
+            i+=k;
+            s++;
+            r=0;
+            continue;
+        }
+        if(r < 99){
+            sarr[s][r]=str[i];
+            r++;
+        }
+        i++;
+    }
+    sarr[s][r] = '\0';
+    s++;
+    return s;
+}
+
+void trim_nl(char buf[])
+{
+    int l = strlen(buf);
+    if (l > 0 && buf[l - 1] == '\n')
+        buf[l - 1] = '\0';
+}
+
+int main(){
+    char str[3000];
+    fgets(str,3000,stdin);
+    trim_nl(str);
+    char sep[3000];
+    fgets(sep,3000,stdin);
+    trim_nl(sep);
+    char sarr[20][100];
+    int count = str_split(sarr,str,sep);
+    for(int i=0;i<count;i++){
+        printf("%s\n",sarr[i]);
+    }
+    return 0;
+}
