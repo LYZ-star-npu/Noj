@@ -46,3 +46,96 @@ int main(){
     str_removesuffix(str,words);
     return 0;
 }
+/*
+#include <stdio.h>
+#include <string.h>
+
+void str_removeprefix(char str[], char prefix[])
+{
+    int pos = 0;
+    int len = strlen(str);
+    int plen = strlen(prefix);
+    if (plen == 0)
+    {
+        printf("%s\n", str);
+        return;
+    }
+    // 反复删除前缀
+    while (pos + plen <= len)
+    {
+        int ok = 1;
+        for (int i = 0; i < plen; i++)
+        {
+            if (str[pos + i] != prefix[i])
+            {
+                ok = 0;
+                break;
+            }
+        }
+        if (ok)
+        {
+            pos += plen;
+        }
+        else
+        {
+            break;
+        }
+    }
+    for (int i = pos; i < len; i++)
+        printf("%c", str[i]);
+    printf("\n");
+}
+
+void str_removesuffix(char str[], char suffix[])
+{
+    int len = strlen(str);
+    int slen = strlen(suffix);
+    if (slen == 0)
+    {
+        printf("%s\n", str);
+        return;
+    }
+    // 反复删除后缀
+    while (len >= slen)
+    {
+        int ok = 1;
+        int start = len - slen;
+        for (int i = 0; i < slen; i++)
+        {
+            if (str[start + i] != suffix[i])
+            {
+                ok = 0;
+                break;
+            }
+        }
+        if (ok)
+        {
+            len -= slen;
+        }
+        else
+        {
+            break;
+        }
+    }
+    for (int i = 0; i < len; i++)
+        printf("%c", str[i]);
+    printf("\n");
+}
+
+int main(void)
+{
+    char str[3005];
+    char words[300];
+
+    fgets(str, sizeof(str), stdin);
+    str[strcspn(str, "\r\n")] = '\0';
+
+    fgets(words, sizeof(words), stdin);
+    words[strcspn(words, "\r\n")] = '\0';
+
+    str_removeprefix(str, words);
+    str_removesuffix(str, words);
+
+    return 0;
+}
+*/
