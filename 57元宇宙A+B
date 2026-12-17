@@ -1,6 +1,52 @@
 #include <stdio.h>
 #include <string.h>
 
+long long solve_char(char chars[]){
+    long long sum=0;
+    for(int i=0;i<strlen(chars);i++){
+        if(chars[i]>='0'&&chars[i]<='9'){
+            sum=sum*36+(chars[i]-'0');
+        }
+        if(chars[i]>='A'&&chars[i]<='Z'){
+            sum=sum*36+(chars[i]-'A'+10);
+        }
+    }
+    return sum;
+}
+
+void solve_num(long long sum,char ans[]){
+    int i;
+    for(i=0;sum>0;i++){
+        if(sum%36>=0&&sum%36<10){
+            ans[i]=sum%36+'0';
+            sum/=36;
+        }
+        if(sum%36>=10&&sum%36<36){
+            ans[i]=sum%36-10+'A';
+            sum/=36;
+        }
+    }
+    ans[i]='\0';
+}
+
+int main(){
+    char chars1[15];
+    char chars2[15];
+    scanf("%s %s",chars1,chars2);
+    long long sum=solve_char(chars1)+solve_char(chars2);
+    char ans[15];
+    solve_num(sum,ans);
+    for(int i=strlen(ans)-1;i>=0;i--){
+        printf("%c",ans[i]);
+    }
+    return 0;
+}
+
+
+/*
+#include <stdio.h>
+#include <string.h>
+
 /* 改动1：原来的 solve_char 改成单个字符转数值 */
 int char_val(char c)
 {
@@ -71,3 +117,4 @@ int main(void)
     printf("\n");
     return 0;
 }
+*/
