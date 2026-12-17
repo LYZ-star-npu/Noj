@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <string.h>
+
+/* 改动1：原来的 solve_char 改成单个字符转数值 */
+int char_val(char c)
+{
+    if (c >= '0' && c <= '9')
+        return c - '0';
+    else
+        return c - 'A' + 10;
+}
+
+/* 改动2：逐位进行36进制加法，结果倒序存在 ans 中 */
+void solve_num(char a[], char b[], char ans[])
+{
+    int i = strlen(a) - 1;
+    int j = strlen(b) - 1;
+    int k = 0;
+    int carry = 0;
+
+    while (i >= 0 || j >= 0 || carry > 0) {
+        int da = 0;
+        int db = 0;
+
+        if (i >= 0) {
+            da = char_val(a[i]);
+            i--;
+        }
+
+        if (j >= 0) {
+            db = char_val(b[j]);
+            j--;
+        }
+
+        int sum = da + db + carry;
+        int r = sum % 36;
+        carry = sum / 36;
+
+        if (r < 10)
+            ans[k++] = r + '0';
+        else
+            ans[k++] = r - 10 + 'A';
+    }
+
+    ans[k] = '\0';
+}
+
+int main(void)
+{
+    /* 改动3：扩大数组 */
+    char chars1[32];
+    char chars2[32];
+    char ans[32];
+
+    scanf("%s %s", chars1, chars2);
+
+    /* 改动4：不再把两个完整字符串转成 long long */
+    solve_num(chars1, chars2, ans);
+
+    /* 改动5：跳过结果前面多余的 0 */
+    int len = strlen(ans);
+    int start = len - 1;
+
+    while (start > 0 && ans[start] == '0')
+        start--;
+
+    /* 改动6：从最高位向最低位输出 */
+    for (int i = start; i >= 0; i--)
+        printf("%c", ans[i]);
+
+    printf("\n");
+    return 0;
+}
