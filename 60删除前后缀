@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <string.h>
+
+void str_removeprefix(char str[],char prefix[]){
+    int index=0;
+    for(int i=0,j=0;i<strlen(str);i++,j++){
+        if(str[i]==prefix[j]&&j<strlen(prefix)-1){
+            continue;
+        }else if(str[i]==prefix[j]&&j==strlen(prefix)-1){
+            j=-1;
+            continue;
+        }else{
+            index=i-j;break;
+        }
+    }
+    for(int t=index;t<strlen(str);t++){
+        printf("%c",str[t]);
+    }
+}
+
+void str_removesuffix(char str[],char suffix[]){
+    int index=0;
+    for(int i=strlen(str)-1,j=strlen(suffix)-1;i>=0;i--,j--){
+        if(str[i]==suffix[j]&&j>0){
+            continue;
+        }else if(str[i]==suffix[j]&&j==0){
+            j=strlen(suffix);continue;
+        }else{
+            index=i+(strlen(suffix)-1-j);break;
+        }
+    }
+    for(int t=0;t<=index;t++){
+        printf("%c",str[t]);
+    }
+}
+
+int main(){
+    char str[3005];
+    fgets(str,3500,stdin);
+    str[strcspn(str,"\n")]='\0';
+    char words[300];
+    fgets(words,3500,stdin);
+    words[strcspn(words,"\n")]='\0';
+    str_removeprefix(str,words);
+    printf("\n");
+    str_removesuffix(str,words);
+    return 0;
+}
