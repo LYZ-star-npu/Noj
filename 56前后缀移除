@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <string.h>
+
+void str_lstrip(char str[],char chars[]){
+    int index=0;
+    for(int i=0;i<strlen(str);i++){
+            int j;
+        for(j=0;j<strlen(chars);j++){
+            if(str[i]==chars[j]){
+                index=i+1;
+                break;
+            }
+        }
+        if(j==strlen(chars)&&str[i]!=chars[j]){
+            break;
+        }
+    }
+    for(int t=index;t<strlen(str);t++){
+        printf("%c",str[t]);
+    }
+}
+
+void str_rstrip(char str[],char chars[]){
+    int index=strlen(str);
+    for(int i=strlen(str);i>=0;i--){
+            int j;
+        for(j=0;j<strlen(chars);j++){
+            if(str[i]==chars[j]){
+                index=i-1;
+                break;
+            }
+        }
+        if(j==strlen(chars)&&str[i]!=chars[j]){
+            break;
+        }
+    }
+    for(int t=0;t<=index;t++){
+        printf("%c",str[t]);
+    }
+}
+
+void str_strip(char str[],char chars[]){
+     int index_l=0;
+    for(int i=0;i<strlen(str);i++){
+            int j;
+        for(j=0;j<strlen(chars);j++){
+            if(str[i]==chars[j]){
+                index_l=i+1;
+                break;
+            }
+        }
+        if(j==strlen(chars)&&str[i]!=chars[j]){
+            break;
+        }
+    }
+     int index_r=strlen(str);
+    for(int i=strlen(str);i>=0;i--){
+            int j;
+        for(j=0;j<strlen(chars);j++){
+            if(str[i]==chars[j]){
+                index_r=i-1;
+                break;
+            }
+        }
+        if(j==strlen(chars)&&str[i]!=chars[j]){
+            break;
+        }
+    }
+    for(int t=index_l;t<=index_r;t++){
+        printf("%c",str[t]);
+    }
+}
+
+int main()
+{
+    char str[3005];
+    fgets(str,3005,stdin);
+    str[strcspn(str,"\n")]='\0';
+     char chars[3005];
+    fgets(chars,3005,stdin);
+    chars[strcspn(chars,"\n")]='\0';
+    str_lstrip(str,chars);
+    printf("\n");
+    str_rstrip(str,chars);
+    printf("\n");
+    str_strip(str,chars);
+    return 0;
+}
