@@ -1,0 +1,82 @@
+#include <stdio.h>
+#include <string.h>
+
+void str_slice(char dest[], char src[], int start, int stop, int step)
+{
+    int L = (int)strlen(src);
+    int i = 0;
+
+    /* 负下标转换 */
+    if (start < 0) start += L;
+    if (stop < 0) stop += L;
+
+    /* 边界裁剪 */
+    if (step > 0) {
+        if (start < 0) start = 0;
+        if (start > L) start = L;
+        if (stop < 0) stop = 0;
+        if (stop > L) stop = L;
+
+        while (start < stop && start >= 0 && start < L) {
+            dest[i++] = src[start];
+            start += step;
+        }
+    } else {
+        if (start >= L) start = L - 1;
+        if (start < -1) start = -1;
+        if (stop >= L) stop = L - 1;
+        if (stop < -1) stop = -1;
+
+        while (start > stop && start >= 0 && start < L) {
+            dest[i++] = src[start];
+            start += step;
+        }
+    }
+
+    dest[i] = '\0';
+}
+
+int main(void)
+{
+    char src[3005];
+    char dest[3005];
+    char dest_save[1005][3005];
+    int T;
+
+    fgets(src, sizeof(src), stdin);
+    src[strcspn(src, "\r\n")] = '\0';
+
+    scanf("%d", &T);
+
+    for (int t = 0; t < T; t++) {
+        int n, start, stop, step;
+
+        scanf("%d", &n);
+
+        switch (n) {
+        case 1:
+            scanf("%d", &start);
+            stop = (int)strlen(src);
+            step = 1;
+            break;
+
+        case 2:
+            scanf("%d %d", &start, &stop);
+            step = 1;
+            break;
+
+        case 3:
+            scanf("%d %d %d", &start, &stop, &step);
+            break;
+        }
+
+        str_slice(dest, src, start, stop, step);
+        strcpy(dest_save[t], dest);
+    }
+
+    for (int k = 0; k < T; k++) {
+        printf("%s\n", dest_save[k]);
+    }
+
+    return 0;
+}
